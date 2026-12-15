@@ -3,7 +3,6 @@ from uuid import UUID
 
 from future.moves.urllib.parse import ParseResult
 from pytest import fixture, raises
-from six import string_types
 
 from related import (to_dict, to_yaml, from_yaml,
                      to_json, from_json)
@@ -44,8 +43,8 @@ def test_field_getters(company):
 def test_dictionary(company):
     company_dict = to_dict(company)
     assert company_dict['name'] == 'Acme Inc.'
-    assert isinstance(company_dict['uuid'], string_types)
-    assert isinstance(company_dict['url'], string_types)
+    assert isinstance(company_dict['uuid'], str)
+    assert isinstance(company_dict['url'], str)
     assert company_dict['established'] == "01/02/1903"
     assert company_dict['closed'] == "1904-05-06"
 
