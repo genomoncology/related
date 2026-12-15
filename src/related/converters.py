@@ -1,7 +1,6 @@
 from collections import OrderedDict
 from uuid import UUID
 from future.moves.urllib.parse import urlparse
-from six import string_types, callable
 from datetime import datetime
 from inspect import isfunction
 from dateutil import parser
@@ -139,7 +138,7 @@ def str_if_not_none(value):
     :param value: None or a value that can be converted to a str.
     :return: None or str(value)
     """
-    if not(value is None or isinstance(value, string_types)):
+    if not(value is None or isinstance(value, str)):
         value = str(value)
 
     return value
@@ -172,7 +171,7 @@ def str_to_url(value):
     :param value: str or UUID object
     :return: UUID object
     """
-    return urlparse(value) if isinstance(value, string_types) else value
+    return urlparse(value) if isinstance(value, str) else value
 
 
 def str_to_uuid(value):
@@ -185,7 +184,7 @@ def str_to_uuid(value):
     if isfunction(value):
         value = value()
 
-    return UUID(value) if isinstance(value, string_types) else value
+    return UUID(value) if isinstance(value, str) else value
 
 
 def to_date_field(formatter):
@@ -201,7 +200,7 @@ def to_date_field(formatter):
             self.formatter = formatter
 
         def __call__(self, value):
-            if isinstance(value, string_types):
+            if isinstance(value, str):
                 value = datetime.strptime(value, self.formatter).date()
 
             if isinstance(value, datetime):
@@ -225,7 +224,7 @@ def to_datetime_field(formatter):
             self.formatter = formatter
 
         def __call__(self, value):
-            if isinstance(value, string_types):
+            if isinstance(value, str):
                 value = parser.parse(value)
 
             return value
@@ -246,7 +245,7 @@ def to_time_field(formatter):
             self.formatter = formatter
 
         def __call__(self, value):
-            if isinstance(value, string_types):
+            if isinstance(value, str):
                 value = datetime.strptime(value, self.formatter).time()
 
             return value
